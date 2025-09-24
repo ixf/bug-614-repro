@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useEventListener } from "expo";
 import { useVideoPlayer, VideoView } from "expo-video";
 import source from "./video.mp4";
@@ -9,7 +9,20 @@ const style = {
   backgroundColor: "pink",
 };
 
-export default function ModalScreen() {
+export default function IndexScreen() {
+  const [x, setX] = React.useState(0);
+
+  useEffect(() => {
+    const i = setInterval(() => {
+      setX((x) => x + 1);
+    }, 500);
+    return () => clearInterval(i);
+  }, []);
+
+  return <Body key={x} />;
+}
+
+const Body = () => {
   console.log("ModalScreen rendered");
 
   const player = useVideoPlayer(source, (videoPlayer) => {
